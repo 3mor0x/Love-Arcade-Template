@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Love | Level Up! 👾❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. شاشة إدخال العملة (Insert Coin) -->
+    <div id="start-screen" class="arcade-box">
+        <div class="pixel-heart-large">❤️</div>
+        <h1 class="arcade-title animate-flicker">PLAYER 1 READY</h1>
+        <p class="arcade-sub">جاهزة تبدأي المغامرة يا روحي؟</p>
+        
+        <button class="coin-btn" onclick="startGame()">إدخال العملة وبدء اللعبة 🪙</button>
+    </div>
+
+    <!-- 2. شاشة اللعبة الرئيسية -->
+    <div id="game-screen" class="arcade-box">
+        <div class="game-header">
+            <span class="score">النقاط: 999999+</span>
+            <span class="lives">القلوب: ❤️❤️❤️</span>
+        </div>
+
+        <!-- البوكس الطائر الكيوت بتأثير البيكسل -->
+        <div class="pixel-container">
+            <div class="mystery-box" id="mBox">؟</div>
+            <div class="pixel-heart-spawn" id="pixelHeart">❤️</div>
+        </div>
+
+        <!-- عداد الأيام بستايل ريترو -->
+        <div class="arcade-counter">
+            <span class="lvl-badge">LEVEL 100</span>
+            <h2>بقالنا مع بعض:</h2>
+            <div class="days-count" id="retroDays">365 يوم</div>
+        </div>
+
+        <!-- صندوق الحوار الشات RPG (الرسالة الرومانسية) -->
+        <div class="rpg-dialog">
+            <p id="dialog-text">.. اضغطي على صندوق الـ "؟" فوق لفتح المفاجأة ..</p>
+        </div>
+
+        <!-- زر تفاعلي في النهاية -->
+        <button class="next-dialog-btn" id="nextBtn" onclick="nextText()" style="display: none;">التالي ＞</button>
+    </div>
+
+    <!-- مشغل الموسيقى المحلي -->
+    <audio id="arcade-audio" src="song.mp3" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

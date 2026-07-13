@@ -1,0 +1,219 @@
+/* استخدام خط ريترو شيك متناسق مع الألعاب */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #0d0813; /* لون بنفسجي غامق جداً كلاسيكي */
+    color: #39ff14; /* لون أخضر نيون فسفوري للريترو */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow: hidden;
+}
+
+/* شاسيه الأركيد والشاشة */
+.arcade-box {
+    width: 100%;
+    max-width: 350px;
+    background: #18122b;
+    border: 4px solid #ff007f; /* إطار فوشيا مضيء */
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.4), inset 0 0 15px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#start-screen.active, #game-screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* قلب البيكسل الكبير */
+.pixel-heart-large {
+    font-size: 50px;
+    animation: pulse 1s infinite alternate;
+    margin-bottom: 20px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+}
+
+.arcade-title {
+    font-family: 'Press Start 2P', cursive, sans-serif;
+    font-size: 14px;
+    color: #00ffff; /* أزرق سماوي مضيء */
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.animate-flicker {
+    animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.arcade-sub {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.coin-btn {
+    background: #ff007f;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b30059;
+    transition: all 0.1s ease;
+}
+
+.coin-btn:active {
+    transform: translateY(5px);
+    box-shadow: none;
+}
+
+/* --- شاشة اللعبة --- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 11px;
+    color: #fff;
+    margin-bottom: 25px;
+    border-bottom: 2px dashed #ff007f;
+    padding-bottom: 10px;
+}
+
+/* ستايل صندوق الطوب الماريو الكيوت */
+.pixel-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 25px;
+}
+
+.mystery-box {
+    width: 60px;
+    height: 60px;
+    background: #ffb800;
+    border: 4px solid #fff;
+    border-radius: 8px;
+    font-family: 'Press Start 2P', cursive, sans-serif;
+    font-size: 28px;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 0 #b38000;
+}
+
+.mystery-box.bumped {
+    animation: bump 0.2s ease;
+    background: #808080; /* بيتحول للون رصاصي بعد الخبطة كأن الجائزة خرجت */
+    border-color: #555;
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+@keyframes bump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(4px); }
+}
+
+.pixel-heart-spawn {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 26px;
+    opacity: 0;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+.pixel-heart-spawn.fly {
+    opacity: 1;
+    transform: translateY(-50px) scale(1.5);
+}
+
+/* العداد والتكست */
+.arcade-counter {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.lvl-badge {
+    font-size: 9px;
+    color: #00ffff;
+    background: rgba(0,255,255,0.1);
+    padding: 3px 8px;
+    border: 1px solid #00ffff;
+    border-radius: 4px;
+}
+
+.arcade-counter h2 {
+    font-size: 16px;
+    color: #fff;
+    margin: 10px 0;
+}
+
+.days-count {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff007f;
+    text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+}
+
+/* بوكس حوارات الـ RPG للرسايل الرومانسية */
+.rpg-dialog {
+    width: 100%;
+    background: #000;
+    border: 3px solid #fff;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: right;
+    min-height: 80px;
+}
+
+#dialog-text {
+    font-size: 12.5px;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.next-dialog-btn {
+    background: transparent;
+    border: none;
+    color: #00ffff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    align-self: flex-end;
+}
